@@ -1,0 +1,90 @@
+[project]
+name = "asyncpayments"
+version = "0.1.0"
+description = "Asynchronous payment processing service"
+authors = [
+    {name = "YevgeniyKapustin",email = "kapustaevg@gmail.com"}
+]
+requires-python = ">=3.12,<4.0"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "gunicorn>=23.0.0,<24.0.0",
+    "uvicorn[standard]>=0.34.0,<1.0.0",
+    "pydantic-settings>=2.8.0,<3.0.0",
+    "sqlalchemy[asyncio]>=2.0.38,<3.0.0",
+    "asyncpg>=0.30.0,<1.0.0",
+    "alembic>=1.15.0,<2.0.0",
+    "faststream[rabbit]>=0.5.36,<0.6.0",
+    "httpx>=0.28.0,<1.0.0",
+    "greenlet>=3.1.1,<4.0.0",
+    "python-json-logger>=3.3.0,<4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-asyncio>=0.26.0,<1.0.0",
+    "pytest-cov>=5.0.0,<7.0.0",
+    "ruff>=0.11.0,<1.0.0",
+    "black>=25.1.0,<26.0.0",
+    "mypy>=1.15.0,<2.0.0",
+    "isort>=5.13.0,<6.0.0",
+    "bandit>=1.8.0,<2.0.0",
+    "safety>=3.2.0,<4.0.0",
+]
+
+[tool.poetry]
+packages = [{include = "src"}]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+addopts = "--cov=src --cov-report=term-missing --cov-report=xml --cov-fail-under=80"
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+py_version = 312
+skip_gitignore = true
+
+[tool.mypy]
+python_version = "3.12"
+plugins = []
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+strict_equality = true
+pretty = true
+exclude = ["alembic/versions/"]
+
+[[tool.mypy.overrides]]
+module = [
+    "faststream.*",
+    "sqlalchemy.*",
+    "httpx.*",
+]
+ignore_missing_imports = true
+
+[tool.bandit]
+exclude_dirs = ["tests", "alembic"]
+skips = ["B101"]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
